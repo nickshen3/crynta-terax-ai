@@ -57,24 +57,23 @@ import { SettingRow } from "../components/SettingRow";
 
 const APPEARANCE: {
   id: ThemePref;
-  label: string;
   icon: typeof ComputerIcon;
 }[] = [
-  { id: "system", label: "System", icon: ComputerIcon },
-  { id: "light", label: "Light", icon: Sun03Icon },
-  { id: "dark", label: "Dark", icon: Moon02Icon },
+  { id: "system", icon: ComputerIcon },
+  { id: "light", icon: Sun03Icon },
+  { id: "dark", icon: Moon02Icon },
 ];
 
 const TERMINAL_FONT_WEIGHTS = [
-  { value: "normal", label: "Normal" },
-  { value: "500", label: "Medium" },
-  { value: "600", label: "Semi-Bold" },
-  { value: "bold", label: "Bold" },
+  { value: "normal", labelKey: "normal" },
+  { value: "500", labelKey: "medium" },
+  { value: "600", labelKey: "semiBold" },
+  { value: "bold", labelKey: "bold" },
 ] as const;
 const TERMINAL_CURSOR_STYLES = [
-  { value: "bar", label: "Bar" },
-  { value: "block", label: "Block" },
-  { value: "underline", label: "Underline" },
+  { value: "bar", labelKey: "bar" },
+  { value: "block", labelKey: "block" },
+  { value: "underline", labelKey: "underline" },
 ] as const;
 const LETTER_SPACINGS = [-4, -3, -2, -1, 0, 1, 2, 3, 4] as const;
 
@@ -172,8 +171,8 @@ export function GeneralSection() {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeader
-        title="General"
-        description="Mode, terminal, and startup."
+        title={t("settings.general._title")}
+        description={t("settings.general._description")}
       />
 
       <div className="flex flex-col gap-2">
@@ -202,7 +201,7 @@ export function GeneralSection() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Appearance</Label>
+        <Label>{t("settings.general.appearance")}</Label>
         <div className="grid grid-cols-3 gap-2">
           {APPEARANCE.map((o) => (
             <button
@@ -217,22 +216,27 @@ export function GeneralSection() {
               )}
             >
               <HugeiconsIcon icon={o.icon} size={18} strokeWidth={1.5} />
-              <span className="text-[11.5px]">{o.label}</span>
+              <span className="text-[11.5px]">
+                {t(`settings.general.appearance.${o.id}`)}
+              </span>
             </button>
           ))}
         </div>
         <p className="text-[11px] text-muted-foreground">
-          For theme, background and customization, see the{" "}
-          <strong className="font-medium text-foreground">Themes</strong> tab.
+          {t("settings.general.appearance.hint")}{" "}
+          <strong className="font-medium text-foreground">
+            {t("settings.general.appearance.hintLink")}
+          </strong>{" "}
+          {t("settings.general.appearance.hintSuffix")}
         </p>
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Zoom</Label>
+        <Label>{t("settings.general.zoom")}</Label>
         <div className="flex flex-col gap-3 rounded-lg border border-border/60 p-3">
           <div className="flex items-center justify-between gap-3">
             <span className="text-[11.5px] text-muted-foreground">
-              UI zoom level
+              {t("settings.general.zoomLevel")}
             </span>
             <span className="tabular-nums text-[11px] text-muted-foreground">
               {Math.round(zoomLevel * 100)}%
@@ -249,10 +253,10 @@ export function GeneralSection() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Explorer</Label>
+        <Label>{t("settings.general.explorer")}</Label>
         <SettingRow
-          title="Show hidden files"
-          description="Include dot-prefixed files and folders (.env, .gitignore, .config) in the file explorer and search."
+          title={t("settings.general.explorer.showHidden")}
+          description={t("settings.general.explorer.showHiddenDesc")}
         >
           <Switch
             checked={showHidden}
@@ -260,8 +264,8 @@ export function GeneralSection() {
           />
         </SettingRow>
         <SettingRow
-          title="Git decorations"
-          description="Tint changed files and dim gitignored entries in the file explorer."
+          title={t("settings.general.explorer.gitDecorations")}
+          description={t("settings.general.explorer.gitDecorationsDesc")}
         >
           <Switch
             checked={explorerGitDecorations}
@@ -271,33 +275,29 @@ export function GeneralSection() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Terminal</Label>
+        <Label>{t("settings.general.terminal")}</Label>
         <SettingRow
           title={
             <span className="inline-flex items-center gap-1.5">
-              Use WebGL renderer
+              {t("settings.general.terminal.webgl")}
               <TooltipProvider delayDuration={200}>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <span
                       className="cursor-help text-[11px] text-muted-foreground/70 leading-none"
-                      aria-label="More info about WebGL renderer"
+                      aria-label={t("settings.general.terminal.webglAria")}
                     >
                       ⓘ
                     </span>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="max-w-65 text-[11px]">
-                    xterm's WebGL renderer caches glyphs in a GPU texture atlas.
-                    On some macOS setups (especially with Nerd Fonts), the atlas
-                    corrupts and terminal text becomes unreadable. Turn this off
-                    as a fallback — performance dips slightly, but text renders
-                    correctly via the DOM renderer.
+                    {t("settings.general.terminal.webglTooltip")}
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             </span>
           }
-          description="Hardware-accelerated rendering. Turn off if text shows corruption or blank tiles."
+          description={t("settings.general.terminal.webglDesc")}
         >
           <Switch
             checked={terminalWebglEnabled}
@@ -305,8 +305,8 @@ export function GeneralSection() {
           />
         </SettingRow>
         <SettingRow
-          title="Cursor blinking"
-          description="Blink the terminal cursor. Off by default for lower idle CPU, matching VS Code and the macOS terminal."
+          title={t("settings.general.terminal.cursorBlinking")}
+          description={t("settings.general.terminal.cursorBlinkingDesc")}
         >
           <Switch
             checked={terminalCursorBlink}
@@ -314,8 +314,8 @@ export function GeneralSection() {
           />
         </SettingRow>
         <SettingRow
-          title="Cursor style"
-          description="Shape of the terminal cursor."
+          title={t("settings.general.terminal.cursorStyle")}
+          description={t("settings.general.terminal.cursorStyleDesc")}
         >
           <Select
             value={terminalCursorStyle}
@@ -334,7 +334,7 @@ export function GeneralSection() {
                   value={style.value}
                   className="text-[12px]"
                 >
-                  {style.label}
+                  {t(`settings.general.terminal.cursorStyle.${style.labelKey}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -345,8 +345,8 @@ export function GeneralSection() {
           onCommit={(v) => void setTerminalFontFamily(v)}
         />
         <SettingRow
-          title="Font weight"
-          description="Thickness of terminal characters"
+          title={t("settings.general.terminal.fontWeight")}
+          description={t("settings.general.terminal.fontWeightDesc")}
         >
           <Select
             value={terminalFontWeight}
@@ -365,20 +365,20 @@ export function GeneralSection() {
                   value={w.value}
                   className="text-[12px]"
                 >
-                  {w.label}
+                  {t(`settings.general.terminal.fontWeight.${w.labelKey}`)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </SettingRow>
         <SettingRow
-          title="Integrated terminal shell"
+          title={t("settings.general.terminal.shell")}
           description={
             shells.find((s) => s.path === terminalShell)?.integrated === false
-              ? "Command blocks and directory tracking are unavailable for this shell."
+              ? t("settings.general.terminal.shellDescUnavailable")
               : wslDistros.length > 0
-                ? "Shell for the integrated terminal. WSL spaces use the distro login shell. Existing tabs keep their shell."
-                : "Shell for new terminal tabs. Existing tabs keep their shell."
+                ? t("settings.general.terminal.shellDescWsl")
+                : t("settings.general.terminal.shellDescDefault")
           }
         >
           <Select
@@ -395,7 +395,7 @@ export function GeneralSection() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={SHELL_AUTO} className="text-[12px]">
-                Auto
+                {t("common.auto")}
               </SelectItem>
               {shells.map((s) => (
                 <SelectItem key={s.path} value={s.path} className="text-[12px]">
@@ -407,8 +407,8 @@ export function GeneralSection() {
         </SettingRow>
         {(wslDistros.length > 0 || defaultWorkspaceEnv !== "local") && (
           <SettingRow
-            title="Workspace environment"
-            description="Where new spaces run, terminal and AI agent alike: Windows or a WSL distro. Existing spaces keep theirs; switch any from the status bar."
+            title={t("settings.general.terminal.workspaceEnv")}
+            description={t("settings.general.terminal.workspaceEnvDesc")}
           >
             <Select
               value={defaultWorkspaceEnv}
@@ -422,7 +422,7 @@ export function GeneralSection() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="local" className="text-[12px]">
-                  Windows
+                  {t("settings.general.terminal.windows")}
                 </SelectItem>
                 {wslDistros.map((d) => (
                   <SelectItem
@@ -441,7 +441,8 @@ export function GeneralSection() {
                       value={defaultWorkspaceEnv}
                       className="text-[12px]"
                     >
-                      {defaultWorkspaceEnv.slice("wsl:".length)} (unavailable)
+                      {defaultWorkspaceEnv.slice("wsl:".length)} (
+                      {t("common.unavailable")})
                     </SelectItem>
                   )}
               </SelectContent>
@@ -449,8 +450,8 @@ export function GeneralSection() {
           </SettingRow>
         )}
         <SettingRow
-          title="Letter spacing"
-          description="Extra horizontal space between characters (px). Use negative values to tighten Nerd Fonts."
+          title={t("settings.general.terminal.letterSpacing")}
+          description={t("settings.general.terminal.letterSpacingDesc")}
         >
           <Select
             value={String(terminalLetterSpacing)}
@@ -468,7 +469,10 @@ export function GeneralSection() {
             </SelectContent>
           </Select>
         </SettingRow>
-        <SettingRow title="Font size" description="Terminal text size.">
+        <SettingRow
+          title={t("settings.general.terminal.fontSize")}
+          description={t("settings.general.terminal.fontSizeDesc")}
+        >
           <Select
             value={String(terminalFontSize)}
             onValueChange={(v) => void setTerminalFontSize(Number(v))}
@@ -490,8 +494,8 @@ export function GeneralSection() {
           </Select>
         </SettingRow>
         <SettingRow
-          title="Scrollback"
-          description="Lines of history kept per terminal. Higher uses more RAM (~3 KB / line)."
+          title={t("settings.general.terminal.scrollback")}
+          description={t("settings.general.terminal.scrollbackDesc")}
         >
           <Select
             value={String(terminalScrollback)}
@@ -507,7 +511,8 @@ export function GeneralSection() {
                   value={String(lines)}
                   className="text-[12px]"
                 >
-                  {lines.toLocaleString()} lines
+                  {lines.toLocaleString()}{" "}
+                  {t("settings.general.terminal.linesUnit")}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -516,10 +521,10 @@ export function GeneralSection() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Agents</Label>
+        <Label>{t("settings.general.agents")}</Label>
         <SettingRow
-          title="Coding agent notifications"
-          description="Alert when a coding agent needs your input or finishes. Native notification when Terax is unfocused, in-app otherwise."
+          title={t("settings.general.agents.notifications")}
+          description={t("settings.general.agents.notificationsDesc")}
         >
           <div className="flex items-center gap-2">
             <Button
@@ -527,10 +532,10 @@ export function GeneralSection() {
               variant="outline"
               size="xs"
               disabled={!agentNotifications || notificationTestPending}
-              title={notificationTestTitle(notificationTest)}
+              title={notificationTestTitle(notificationTest, t)}
               onClick={() => void testNotification()}
             >
-              {notificationTestLabel(notificationTest)}
+              {notificationTestLabel(notificationTest, t)}
             </Button>
             <Switch
               checked={agentNotifications}
@@ -545,11 +550,11 @@ export function GeneralSection() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label>Startup</Label>
+        <Label>{t("settings.general.startup")}</Label>
         <div className="flex flex-col gap-2">
           <SettingRow
-            title="Launch at login"
-            description="Open Terax automatically when you sign in."
+            title={t("settings.general.startup.launchAtLogin")}
+            description={t("settings.general.startup.launchAtLoginDesc")}
           >
             <Switch
               checked={autostart}
@@ -557,8 +562,8 @@ export function GeneralSection() {
             />
           </SettingRow>
           <SettingRow
-            title="Restore window position & size"
-            description="Reopen the main window where you left it. Applies on next launch."
+            title={t("settings.general.startup.restoreWindow")}
+            description={t("settings.general.startup.restoreWindowDesc")}
           >
             <Switch
               checked={restoreWindowState}
@@ -579,35 +584,35 @@ function Label({ children }: { children: React.ReactNode }) {
   );
 }
 
-function notificationTestLabel(status: NotificationTestState): string {
+function notificationTestLabel(status: NotificationTestState, t: (k: string) => string): string {
   switch (status) {
     case "waiting":
-      return "Switch apps...";
+      return t("settings.general.agents.ntfWaiting");
     case "sending":
-      return "Sending...";
+      return t("settings.general.agents.ntfSending");
     case "requested":
-      return "Requested";
+      return t("settings.general.agents.ntfRequested");
     case "denied":
-      return "Blocked";
+      return t("settings.general.agents.ntfDenied");
     case "failed":
-      return "Failed";
+      return t("settings.general.agents.ntfFailed");
     default:
-      return "Test in 2s";
+      return t("settings.general.agents.ntfTest");
   }
 }
 
-function notificationTestTitle(status: NotificationTestState): string {
+function notificationTestTitle(status: NotificationTestState, t: (k: string) => string): string {
   switch (status) {
     case "waiting":
-      return "Switch to another app to verify native delivery";
+      return t("settings.general.agents.ntfWaitingDesc");
     case "requested":
-      return "The native notification was requested";
+      return t("settings.general.agents.ntfRequestedDesc");
     case "denied":
-      return "Notifications are disabled by the system";
+      return t("settings.general.agents.ntfDeniedDesc");
     case "failed":
-      return "Terax could not request a native notification";
+      return t("settings.general.agents.ntfFailedDesc");
     default:
-      return "Send a native test notification after two seconds";
+      return t("settings.general.agents.ntfTestDesc");
   }
 }
 
@@ -618,6 +623,7 @@ function FontFamilyInput({
   value: string;
   onCommit: (v: string) => void;
 }) {
+  const { t } = useT();
   const [draft, setDraft] = useState(value);
 
   useEffect(() => {
@@ -634,13 +640,13 @@ function FontFamilyInput({
 
   return (
     <SettingRow
-      title="Font family"
-      description='Nerd Font name for icons (e.g. "CaskaydiaCove Nerd Font Mono"). Leave blank to auto-detect.'
+      title={t("settings.general.terminal.fontFamily")}
+      description={t("settings.general.terminal.fontFamilyDesc")}
     >
       <input
         type="text"
         value={draft}
-        placeholder="Auto-detect"
+        placeholder={t("settings.general.terminal.fontFamilyPlaceholder")}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => {
