@@ -350,4 +350,48 @@ export const en: Locale = {
     "Uses your official Groq API key and Groq's Whisper endpoint for transcription.",
   "settings.models.sttWhispercppDesc":
     "Connects to a local Whisper.cpp server for fully offline transcription.",
+
+  // ── Settings → LSP ──────────────────────────────────────
+  "settings.lsp.installTitle": "Install {name} language server",
+  "settings.lsp.installNotFoundPrefix": "Terax could not find",
+  "settings.lsp.installNotFoundSuffix":
+    "on your PATH. Install it, then check again to enable this language server.",
+  "settings.lsp.copyInstallCommand": "Copy install command",
+  "settings.lsp.installManually":
+    "Install this custom server manually and make sure its command is available on PATH.",
+  "settings.lsp.stillNotFound":
+    "Still not found. Finish the installation and make sure the command is available on PATH.",
+  "settings.lsp.documentation": "Documentation",
+  "settings.lsp.checking": "Checking...",
+  "settings.lsp.checkAgain": "Check again",
+  "settings.lsp.languageServers": "Language servers",
+  "settings.lsp.statusChecking": "checking...",
+  "settings.lsp.statusNotFound": "not found on PATH",
+  "settings.lsp.detectAgain": "Detect again",
+  "settings.lsp.removeServer": "Remove server",
+  "settings.lsp.disableServer": "Disable {name} language server",
+  "settings.lsp.enableServer": "Enable {name} language server",
+  "settings.lsp.addCustomServer": "Add custom server",
+  "settings.lsp.customLanguageServer": "Custom language server",
+  "settings.lsp.fieldName": "Name",
+  "settings.lsp.fieldCommand": "Command",
+  "settings.lsp.fieldArguments": "Arguments",
+  "settings.lsp.fieldExtensions": "File extensions",
+  "settings.lsp.fieldLanguageId": "LSP language id",
+  "settings.lsp.fieldRootMarkers": "Root markers",
+  "settings.lsp.addServer": "Add server",
+
+  // ── Settings → Providers ────────────────────────────────
+  "settings.providers.enterApiKey": "Enter your API key.",
+  "settings.providers.keyPrefixError": '{label} keys start with "{prefix}".',
+  "settings.providers.saveFailed": "Failed to save: {error}",
+  "settings.providers.connected": "Connected",
+  "settings.providers.getKey": "Get key",
+  "settings.providers.removeProvider": "Remove provider",
+  "settings.providers.pasteApiKey": "Paste API key",
+  "settings.providers.hideKey": "Hide key",
+  "settings.providers.showKey": "Show key",
+  "settings.providers.save": "Save",
+  "settings.providers.replace": "Replace",
+  "settings.providers.remove": "Remove",
 };

@@ -328,4 +328,48 @@ export const zh: Locale = {
     "使用你的 Groq 官方 API 密钥和 Groq 的 Whisper 端点进行转录。",
   "settings.models.sttWhispercppDesc":
     "连接到本地 Whisper.cpp 服务器，实现完全离线的转录。",
+
+  // ── 设置 → LSP 语言服务器 ──────────────────────────────
+  "settings.lsp.installTitle": "安装 {name} 语言服务器",
+  "settings.lsp.installNotFoundPrefix": "Terax 未找到",
+  "settings.lsp.installNotFoundSuffix":
+    "，请安装后重新检测以启用此语言服务器。",
+  "settings.lsp.copyInstallCommand": "复制安装命令",
+  "settings.lsp.installManually":
+    "请手动安装此自定义服务器，并确保其命令在 PATH 中可用。",
+  "settings.lsp.stillNotFound":
+    "仍未找到。请完成安装并确保命令在 PATH 中可用。",
+  "settings.lsp.documentation": "文档",
+  "settings.lsp.checking": "检测中…",
+  "settings.lsp.checkAgain": "重新检测",
+  "settings.lsp.languageServers": "语言服务器",
+  "settings.lsp.statusChecking": "检测中…",
+  "settings.lsp.statusNotFound": "PATH 中未找到",
+  "settings.lsp.detectAgain": "重新检测",
+  "settings.lsp.removeServer": "移除服务器",
+  "settings.lsp.disableServer": "禁用 {name} 语言服务器",
+  "settings.lsp.enableServer": "启用 {name} 语言服务器",
+  "settings.lsp.addCustomServer": "添加自定义服务器",
+  "settings.lsp.customLanguageServer": "自定义语言服务器",
+  "settings.lsp.fieldName": "名称",
+  "settings.lsp.fieldCommand": "命令",
+  "settings.lsp.fieldArguments": "参数",
+  "settings.lsp.fieldExtensions": "文件扩展名",
+  "settings.lsp.fieldLanguageId": "LSP 语言 ID",
+  "settings.lsp.fieldRootMarkers": "根标记",
+  "settings.lsp.addServer": "添加服务器",
+
+  // ── 设置 → 服务商密钥 ───────────────────────────────────
+  "settings.providers.enterApiKey": "请输入您的 API 密钥。",
+  "settings.providers.keyPrefixError": "{label} 密钥以「{prefix}」开头。",
+  "settings.providers.saveFailed": "保存失败：{error}",
+  "settings.providers.connected": "已连接",
+  "settings.providers.getKey": "获取密钥",
+  "settings.providers.removeProvider": "移除服务商",
+  "settings.providers.pasteApiKey": "粘贴 API 密钥",
+  "settings.providers.hideKey": "隐藏密钥",
+  "settings.providers.showKey": "显示密钥",
+  "settings.providers.save": "保存",
+  "settings.providers.replace": "替换",
+  "settings.providers.remove": "移除",
 };
