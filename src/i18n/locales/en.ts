@@ -175,4 +175,179 @@ export const en: Locale = {
   "settings.shortcuts.clearShortcut": "Clear shortcut",
   "settings.shortcuts.recording": "Recording...",
   "settings.shortcuts.escToCancel": "(Esc to cancel)",
+
+  // ── Settings → Agents ───────────────────────────────────
+  "settings.agents._title": "Agents",
+  "settings.agents._description":
+    "Personas and snippets the AI uses. Switch agents from the input bar.",
+  "settings.agents.agentsLabel": "Agents",
+  "settings.agents.newAgent": "New agent",
+  "settings.agents.snippetsLabel": "Snippets",
+  "settings.agents.snippetsHint":
+    "Reusable instructions you can drop into any prompt with",
+  "settings.agents.snippetsHintHandle": "#handle",
+  "settings.agents.snippetsHintSuffix": ".",
+  "settings.agents.newSnippet": "New snippet",
+  "settings.agents.noSnippetsHint":
+    "No snippets yet. Create one and insert it with",
+  "settings.agents.noSnippetsHintHandle": "#handle",
+  "settings.agents.noSnippetsHintSuffix": "in the AI input.",
+  "settings.agents.edit": "Edit",
+  "settings.agents.delete": "Delete",
+  "settings.agents.cancel": "Cancel",
+  "settings.agents.save": "Save",
+  "settings.agents.builtIn": "Built-in",
+  "settings.agents.active": "Active",
+  "settings.agents.useAgent": "Use agent",
+  "settings.agents.editAgent": "Edit agent",
+  "settings.agents.editSnippet": "Edit snippet",
+  "settings.agents.icon": "Icon",
+  "settings.agents.name": "Name",
+  "settings.agents.agentNamePlaceholder": "e.g. Test Engineer",
+  "settings.agents.description": "Description",
+  "settings.agents.agentDescPlaceholder":
+    "One line — shown in the agent picker",
+  "settings.agents.instructions": "Instructions",
+  "settings.agents.instructionsPlaceholder":
+    "Persona & rules. Appended to Terax's core system prompt.",
+  "settings.agents.handle": "Handle",
+  "settings.agents.handlePlaceholder": "review",
+  "settings.agents.handleRequired": "Required.",
+  "settings.agents.handleInvalid":
+    "Lowercase letters, digits, and dashes only.",
+  "settings.agents.handleInUse": "Already in use.",
+  "settings.agents.snippetNamePlaceholder": "e.g. Pre-merge review checklist",
+  "settings.agents.snippetDescPlaceholder": "One line — shown in the # picker",
+  "settings.agents.content": "Content",
+  "settings.agents.contentPlaceholder":
+    "Inserted into the prompt as a <snippet> block when you use #handle.",
+  "settings.agents.customInstructions": "Custom instructions",
+  "settings.agents.customInstructionsPlaceholder":
+    "e.g. Always reply in concise bullet points. Prefer pnpm over npm. My machine is an M-series Mac.",
+
+  // ── Settings → Editor ───────────────────────────────────
+  "settings.editor._title": "Editor",
+  "settings.editor._titleDesc":
+    "Editing behavior, saving, and language servers.",
+  "settings.editor.appearanceLabel": "Appearance",
+  "settings.editor.fontSize": "Font size",
+  "settings.editor.fontSizeDesc": "Code editor text size.",
+  "settings.editor.editingLabel": "Editing",
+  "settings.editor.vimMode": "Vim mode",
+  "settings.editor.vimModeDesc": "Enable Vim keybindings in the code editor.",
+  "settings.editor.wordWrap": "Word wrap",
+  "settings.editor.wordWrapDesc":
+    "Wrap long lines instead of scrolling horizontally.",
+  "settings.editor.savingLabel": "Saving",
+  "settings.editor.autoSave": "Auto save",
+  "settings.editor.autoSaveDesc":
+    "Automatically save files after a delay when changes are detected.",
+  "settings.editor.autoSaveDelay": "Auto save delay",
+  "settings.editor.autoSaveDelayDesc":
+    "Delay before unsaved changes are saved automatically.",
+  "settings.editor.formatOnSave": "Format on save",
+  "settings.editor.formatOnSaveDesc":
+    "Format the file on explicit save (Cmd+S / :w) with the formatter below.",
+  "settings.editor.formatter": "Formatter",
+  "settings.editor.formatterDesc":
+    "Language server formats the buffer before writing; external tools run on the saved file from your PATH.",
+  "settings.editor.customCommand": "Custom command",
+  "settings.editor.customCommandDesc":
+    "Runs on the saved file; {file} is replaced with the quoted path (appended when omitted).",
+  "settings.editor.languageOverrides": "Language overrides",
+  "settings.editor.languageOverridesDesc":
+    "Use a different formatter for specific languages (e.g. Ruff for Python).",
+  "settings.editor.addOverride": "Add override",
+  "settings.editor.removeOverride": "Remove override",
+
+  // ── Settings → Themes ───────────────────────────────────
+  "settings.themes._title": "Themes",
+  "settings.themes._description": "Theme, background image, and customization.",
+  "settings.themes.theme": "Theme",
+  "settings.themes.create": "Create",
+  "settings.themes.importTheme": "Import .terax-theme",
+  "settings.themes.editThemeAria": "Edit {name}",
+  "settings.themes.removeThemeAria": "Remove {name}",
+  "settings.themes.editorTheme": "Editor theme",
+  "settings.themes.editorThemeDesc":
+    "Syntax colors for the code editor. Auto follows the app theme.",
+  "settings.themes.editorThemeAuto": "Auto (match app theme)",
+  "settings.themes.background": "Background",
+  "settings.themes.remove": "Remove",
+  "settings.themes.replaceImage": "Replace image",
+  "settings.themes.chooseImage": "Choose image",
+  "settings.themes.opacity": "Opacity",
+  "settings.themes.blur": "Blur",
+  "settings.themes.dropImageHint":
+    "Drop an image here or pick one. Stored locally; doesn't affect the default look until set.",
+  "settings.themes.failedToRead": "failed to read",
+  "settings.themes.notAnImage": "not an image",
+  "settings.themes.failedToImportImage": "failed to import image",
+
+  // ── Settings → Models ───────────────────────────────────
+  "settings.models._title": "Models",
+  "settings.models._description":
+    "Connect the providers you use. Keys live in your OS keychain and are used only by Terax.",
+  "settings.models.noProviders": "No providers connected yet.",
+  "settings.models.noProvidersHint":
+    'Click "Add provider" to connect a cloud or local model source.',
+  "settings.models.providers": "Providers",
+  "settings.models.defaults": "Defaults",
+  "settings.models.chatModel": "Chat model",
+  "settings.models.autocomplete": "Autocomplete",
+  "settings.models.trigger": "Trigger",
+  "settings.models.triggerAuto": "Automatic (as you type)",
+  "settings.models.triggerManual": "Manual ({shortcut})",
+  "settings.models.shortcut": "shortcut",
+  "settings.models.notConnected": "not connected",
+  "settings.models.providerNotConnected":
+    "{provider} isn't connected — add it below.",
+  "settings.models.addProvider": "Add provider",
+  "settings.models.cloud": "Cloud",
+  "settings.models.localCustom": "Local & custom",
+  "settings.models.openaiCompatible": "OpenAI Compatible",
+  "settings.models.connected": "Connected",
+  "settings.models.docs": "Docs",
+  "settings.models.test": "Test",
+  "settings.models.removeProvider": "Remove provider",
+  "settings.models.removeKey": "Remove key",
+  "settings.models.removeEndpoint": "Remove endpoint",
+  "settings.models.testing": "Testing…",
+  "settings.models.reachable": "Reachable — server responded.",
+  "settings.models.notReachable": "Could not reach the server.",
+  "settings.models.baseUrl": "Base URL",
+  "settings.models.modelId": "Model ID",
+  "settings.models.context": "Context",
+  "settings.models.tokens": "tokens",
+  "settings.models.apiKey": "API key",
+  "settings.models.apiKeyPlaceholder":
+    "Optional — leave empty for unauthenticated endpoints",
+  "settings.models.name": "Name",
+  "settings.models.namePlaceholder": "My endpoint",
+  "settings.models.lmstudioDesc":
+    "Run GGUF models via LM Studio's HTTP server (Developer tab → enable).",
+  "settings.models.lmstudioHint":
+    "The model id loaded in LM Studio — see the server's /v1/models page.",
+  "settings.models.mlxDesc":
+    "Apple-silicon inference via mlx_lm.server (pip install mlx-lm).",
+  "settings.models.mlxHint":
+    "The Hugging Face repo path you launched mlx_lm.server with.",
+  "settings.models.ollamaDesc":
+    "Local models via Ollama's built-in OpenAI-compatible API.",
+  "settings.models.ollamaHint":
+    "The model name from ollama list / ollama pull.",
+  "settings.models.compatDesc":
+    "Any OpenAI-compatible endpoint — vLLM, Z.AI, Fireworks, etc.",
+  "settings.models.openrouterDesc":
+    "Any model on OpenRouter — type its full provider/model id.",
+  "settings.models.openrouterHint": "Browse ids at openrouter.ai/models.",
+  "settings.models.voiceInput": "Voice input",
+  "settings.models.provider": "Provider",
+  "settings.models.model": "Model",
+  "settings.models.sttOpenaiDesc":
+    "Uses your official OpenAI API key and the Whisper model for transcription.",
+  "settings.models.sttGroqDesc":
+    "Uses your official Groq API key and Groq's Whisper endpoint for transcription.",
+  "settings.models.sttWhispercppDesc":
+    "Connects to a local Whisper.cpp server for fully offline transcription.",
 };
