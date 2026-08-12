@@ -1,6 +1,7 @@
 import "@xterm/xterm/css/xterm.css";
 import "./styles/globals.css";
 
+import { useI18nStore } from "@/i18n";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import ReactDOM from "react-dom/client";
@@ -24,6 +25,9 @@ await invoke("pty_close_all").catch(() => {});
 
 // Seed before first paint so default tab mounts at target cwd (no flicker).
 await initLaunchDir();
+
+// Load persisted language preference before first render (no flicker).
+void useI18nStore.getState().init();
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <App />,

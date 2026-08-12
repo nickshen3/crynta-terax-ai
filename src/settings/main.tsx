@@ -1,5 +1,6 @@
 import "../styles/globals.css";
 
+import { useI18nStore } from "@/i18n";
 import { USE_CUSTOM_WINDOW_CONTROLS } from "@/lib/platform";
 import { ThemeProvider } from "@/modules/theme";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -9,6 +10,9 @@ import { SettingsApp } from "./SettingsApp";
 if (USE_CUSTOM_WINDOW_CONTROLS) {
   document.documentElement.dataset.chrome = "borderless";
 }
+
+// Load persisted language preference before first render.
+void useI18nStore.getState().init();
 
 ReactDOM.createRoot(
   document.getElementById("settings-root") as HTMLElement,

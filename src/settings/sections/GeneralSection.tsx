@@ -14,6 +14,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useI18nStore, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import {
   type OsNotificationResult,
@@ -92,6 +93,9 @@ type NotificationTestState =
 
 export function GeneralSection() {
   const { mode, setMode } = useTheme();
+  const { t } = useT();
+  const lang = useI18nStore((s) => s.lang);
+  const setLang = useI18nStore((s) => s.setLang);
 
   const autostart = usePreferencesStore((s) => s.autostart);
   const restoreWindowState = usePreferencesStore((s) => s.restoreWindowState);
@@ -171,6 +175,31 @@ export function GeneralSection() {
         title="General"
         description="Mode, terminal, and startup."
       />
+
+      <div className="flex flex-col gap-2">
+        <Label>{t("settings.language.title")}</Label>
+        <SettingRow
+          title={t("settings.language.title")}
+          description={t("settings.language.description")}
+        >
+          <Select
+            value={lang}
+            onValueChange={(v) => void setLang(v as "en" | "zh")}
+          >
+            <SelectTrigger value={lang} className="h-8 w-32 text-[12px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="en" className="text-[12px]">
+                English
+              </SelectItem>
+              <SelectItem value="zh" className="text-[12px]">
+                简体中文
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </SettingRow>
+      </div>
 
       <div className="flex flex-col gap-2">
         <Label>Appearance</Label>
