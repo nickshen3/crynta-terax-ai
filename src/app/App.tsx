@@ -127,6 +127,9 @@ import { useWorkspaceSwitcher } from "./hooks/useWorkspaceSwitcher";
 
 export default function App() {
   const { t } = useT();
+  const [explorerOverrideRoot, setExplorerOverrideRoot] = useState<
+    string | null
+  >(null);
   const {
     tabs,
     activeId,
@@ -539,16 +542,16 @@ export default function App() {
   const askPresence = usePresence(Boolean(askPopup), 120);
 
   const openNewTab = useCallback(() => {
-    newTab(inheritedCwdForNewTab());
-  }, [newTab, inheritedCwdForNewTab]);
+    newTab(explorerOverrideRoot ?? inheritedCwdForNewTab());
+  }, [newTab, inheritedCwdForNewTab, explorerOverrideRoot]);
 
   const openNewPrivateTab = useCallback(() => {
-    newPrivateTab(inheritedCwdForNewTab());
-  }, [newPrivateTab, inheritedCwdForNewTab]);
+    newPrivateTab(explorerOverrideRoot ?? inheritedCwdForNewTab());
+  }, [newPrivateTab, inheritedCwdForNewTab, explorerOverrideRoot]);
 
   const openNewBlockTab = useCallback(() => {
-    newBlockTab(inheritedCwdForNewTab());
-  }, [newBlockTab, inheritedCwdForNewTab]);
+    newBlockTab(explorerOverrideRoot ?? inheritedCwdForNewTab());
+  }, [newBlockTab, inheritedCwdForNewTab, explorerOverrideRoot]);
 
   const launchAgentGroup = useCallback(
     (request: AgentLaunchRequest) => {
@@ -1392,6 +1395,8 @@ export default function App() {
                       <FileExplorer
                         ref={explorerRef}
                         rootPath={explorerRoot}
+                        overrideRoot={explorerOverrideRoot}
+                        onOverrideRootChange={setExplorerOverrideRoot}
                         gitStatus={
                           explorerGitDecorations ? sourceControl.status : null
                         }

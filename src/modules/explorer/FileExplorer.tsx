@@ -57,6 +57,8 @@ export type FileExplorerHandle = {
 
 type Props = {
   rootPath: string | null;
+  overrideRoot?: string | null;
+  onOverrideRootChange?: (path: string | null) => void;
   activeFilePath?: string | null;
   onOpenFile: (path: string, pin?: boolean) => void;
   onPathRenamed?: (from: string, to: string) => void;
@@ -198,6 +200,8 @@ export const FileExplorer = memo(
     {
       rootPath,
       activeFilePath,
+      overrideRoot,
+      onOverrideRootChange,
       onOpenFile,
       onPathRenamed,
       onPathDeleted,
@@ -211,7 +215,9 @@ export const FileExplorer = memo(
     ref,
   ) {
     const { t } = useT();
-    const [driveRoot, setDriveRoot] = useState<string | null>(null);
+    const [localOverride, setLocalOverride] = useState<string | null>(null);
+    const driveRoot = overrideRoot ?? localOverride;
+    const setDriveRoot = onOverrideRootChange ?? setLocalOverride;
     const effectiveRoot = driveRoot ?? rootPath;
     const tree = useFileTree(effectiveRoot, { onPathRenamed, onPathDeleted });
     const gitDecorations = usePreferencesStore((s) => s.explorerGitDecorations);
