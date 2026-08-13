@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/resizable";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useT } from "@/i18n";
 import { consumeLaunchFiles, getLaunchDir } from "@/lib/launchDir";
 import { quoteShellArg } from "@/lib/shellQuote";
 import { usePresence } from "@/lib/usePresence";
@@ -125,6 +126,7 @@ import { useTabCloseGuards } from "./hooks/useTabCloseGuards";
 import { useWorkspaceSwitcher } from "./hooks/useWorkspaceSwitcher";
 
 export default function App() {
+  const { t } = useT();
   const {
     tabs,
     activeId,
@@ -1185,37 +1187,41 @@ export default function App() {
   const commandPaletteItems = useMemo(
     () =>
       commandPaletteOpen
-        ? createCommandItems({
-            tabs,
-            activeId,
-            searchTarget,
-            explorerRoot,
-            home,
-            openNewTab,
-            openNewBlock: openNewBlockTab,
-            openNewPrivate: openNewPrivateTab,
-            openNewEditor: () => setNewEditorOpen(true),
-            openNewPreview: () => openPreviewTab(""),
-            openGitGraph: openGitGraphFromContext,
-            toggleSourceControl,
-            closeActiveTabOrPane: handleCloseTabOrPane,
-            splitPaneRight: () => splitActivePaneInActiveTab("row"),
-            splitPaneDown: () => splitActivePaneInActiveTab("col"),
-            focusSearch: () => searchInlineRef.current?.focus(),
-            focusExplorerSearch: () => explorerRef.current?.focusSearch(),
-            toggleSidebar,
-            toggleAi: togglePanelAndFocus,
-            askAiSelection: askFromSelection,
-            openSettings: () => void openSettingsWindow(),
-            openKeyboardShortcuts: () => void openSettingsWindow("shortcuts"),
-            spaces: useSpaces.getState().spaces,
-            activeSpaceId,
-            openSpacesOverview: () => setSwitcherOpen(true),
-            newSpace: () => void handleNewSpace(),
-            switchSpace: (id) => useSpaces.getState().setActive(id),
-          })
+        ? createCommandItems(
+            {
+              tabs,
+              activeId,
+              searchTarget,
+              explorerRoot,
+              home,
+              openNewTab,
+              openNewBlock: openNewBlockTab,
+              openNewPrivate: openNewPrivateTab,
+              openNewEditor: () => setNewEditorOpen(true),
+              openNewPreview: () => openPreviewTab(""),
+              openGitGraph: openGitGraphFromContext,
+              toggleSourceControl,
+              closeActiveTabOrPane: handleCloseTabOrPane,
+              splitPaneRight: () => splitActivePaneInActiveTab("row"),
+              splitPaneDown: () => splitActivePaneInActiveTab("col"),
+              focusSearch: () => searchInlineRef.current?.focus(),
+              focusExplorerSearch: () => explorerRef.current?.focusSearch(),
+              toggleSidebar,
+              toggleAi: togglePanelAndFocus,
+              askAiSelection: askFromSelection,
+              openSettings: () => void openSettingsWindow(),
+              openKeyboardShortcuts: () => void openSettingsWindow("shortcuts"),
+              spaces: useSpaces.getState().spaces,
+              activeSpaceId,
+              openSpacesOverview: () => setSwitcherOpen(true),
+              newSpace: () => void handleNewSpace(),
+              switchSpace: (id) => useSpaces.getState().setActive(id),
+            },
+            t,
+          )
         : [],
     [
+      t,
       commandPaletteOpen,
       tabs,
       activeId,

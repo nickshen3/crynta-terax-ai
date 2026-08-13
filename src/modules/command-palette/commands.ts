@@ -66,6 +66,7 @@ const noop = () => {};
 
 export function createCommandItems(
   ctx: CommandPaletteActionContext,
+  t: (key: string, vars?: Record<string, string | number>) => string,
 ): PaletteItem[] {
   const activeTab = ctx.tabs.find((tab) => tab.id === ctx.activeId);
   const activeTerminalTab = activeTab?.kind === "terminal" ? activeTab : null;
@@ -75,17 +76,19 @@ export function createCommandItems(
   const onlyOneTab = ctx.tabs.length < 2;
   const noWorkspaceRoot = !ctx.explorerRoot && !ctx.home;
   const splitDisabled = !activeTerminalTab
-    ? "No terminal tab"
+    ? t("commandPalette.disabled.noTerminalTab")
     : activePaneCount >= MAX_PANES_PER_TAB
-      ? "Pane limit"
+      ? t("commandPalette.disabled.paneLimit")
       : undefined;
   const closeDisabled =
-    onlyOneTab && activePaneCount < 2 ? "Last tab" : undefined;
+    onlyOneTab && activePaneCount < 2
+      ? t("commandPalette.disabled.lastTab")
+      : undefined;
 
   return [
     {
       id: "settings.open",
-      title: "Open settings",
+      title: t("commandPalette.cmd.openSettings"),
       group: "General",
       keywords: ["preferences", "config"],
       icon: Settings01Icon,
@@ -94,7 +97,7 @@ export function createCommandItems(
     },
     {
       id: "theme.pick",
-      title: "Change theme...",
+      title: t("commandPalette.cmd.changeTheme"),
       group: "General",
       keywords: ["theme", "appearance", "color", "dark", "light"],
       icon: PaintBoardIcon,
@@ -102,7 +105,7 @@ export function createCommandItems(
     },
     {
       id: "shortcuts.open",
-      title: "Keyboard shortcuts",
+      title: t("commandPalette.cmd.keyboardShortcuts"),
       group: "General",
       keywords: ["keys", "keybindings", "settings"],
       icon: KeyboardIcon,
@@ -110,7 +113,7 @@ export function createCommandItems(
     },
     {
       id: "spaces.overview",
-      title: "Spaces: Overview",
+      title: t("commandPalette.cmd.spacesOverview"),
       group: "Spaces",
       keywords: [
         "spaces",
@@ -125,7 +128,7 @@ export function createCommandItems(
     },
     {
       id: "spaces.new",
-      title: "New Space",
+      title: t("commandPalette.cmd.newSpace"),
       group: "Spaces",
       keywords: ["space", "session", "workspace", "group", "create"],
       icon: DashboardSquare01Icon,
@@ -133,16 +136,19 @@ export function createCommandItems(
     },
     ...ctx.spaces.map((sp) => ({
       id: `spaces.switch.${sp.id}`,
-      title: `Switch to ${sp.name}`,
+      title: t("commandPalette.cmd.switchTo", { name: sp.name }),
       group: "Spaces" as const,
       keywords: ["space", "switch", "session", sp.name],
       icon: DashboardSquare01Icon,
-      disabledReason: sp.id === ctx.activeSpaceId ? "Current space" : undefined,
+      disabledReason:
+        sp.id === ctx.activeSpaceId
+          ? t("commandPalette.disabled.currentSpace")
+          : undefined,
       run: () => ctx.switchSpace(sp.id),
     })),
     {
       id: "tab.new",
-      title: "New terminal",
+      title: t("commandPalette.cmd.newTerminal"),
       group: "Tabs",
       keywords: ["shell", "terminal", "new tab"],
       icon: TerminalIcon,
@@ -151,7 +157,7 @@ export function createCommandItems(
     },
     {
       id: "tab.newBlock",
-      title: "New block terminal",
+      title: t("commandPalette.cmd.newBlockTerminal"),
       group: "Tabs",
       keywords: ["blocks", "warp", "command blocks", "terminal"],
       icon: DashboardSquare01Icon,
@@ -159,7 +165,7 @@ export function createCommandItems(
     },
     {
       id: "tab.newPrivate",
-      title: "New private terminal",
+      title: t("commandPalette.cmd.newPrivateTerminal"),
       group: "Tabs",
       keywords: ["privacy", "private", "incognito", "hidden from ai"],
       icon: IncognitoIcon,
@@ -168,17 +174,19 @@ export function createCommandItems(
     },
     {
       id: "tab.newEditor",
-      title: "New editor tab",
+      title: t("commandPalette.cmd.newEditorTab"),
       group: "Tabs",
       keywords: ["file", "editor", "create"],
       icon: FileEditIcon,
       shortcutId: "tab.newEditor",
-      disabledReason: noWorkspaceRoot ? "No workspace root" : undefined,
+      disabledReason: noWorkspaceRoot
+        ? t("commandPalette.disabled.noWorkspaceRoot")
+        : undefined,
       run: ctx.openNewEditor,
     },
     {
       id: "tab.newPreview",
-      title: "New web preview",
+      title: t("commandPalette.cmd.newWebPreview"),
       group: "Tabs",
       keywords: ["browser", "web", "localhost", "preview"],
       icon: Globe02Icon,
@@ -187,7 +195,7 @@ export function createCommandItems(
     },
     {
       id: "tab.close",
-      title: "Close tab or pane",
+      title: t("commandPalette.cmd.closeTabOrPane"),
       group: "Tabs",
       keywords: ["close", "remove", "pane"],
       icon: Cancel01Icon,
@@ -197,7 +205,7 @@ export function createCommandItems(
     },
     {
       id: "pane.splitRight",
-      title: "Split pane right",
+      title: t("commandPalette.cmd.splitPaneRight"),
       group: "Panes",
       keywords: ["terminal", "pane", "split", "right", "column"],
       icon: LayoutTwoColumnIcon,
@@ -207,7 +215,7 @@ export function createCommandItems(
     },
     {
       id: "pane.splitDown",
-      title: "Split pane down",
+      title: t("commandPalette.cmd.splitPaneDown"),
       group: "Panes",
       keywords: ["terminal", "pane", "split", "down", "row"],
       icon: LayoutTwoRowIcon,
@@ -217,7 +225,7 @@ export function createCommandItems(
     },
     {
       id: "git.graph",
-      title: "Open git graph",
+      title: t("commandPalette.cmd.openGitGraph"),
       group: "Git",
       keywords: ["git", "graph", "history", "log", "commits"],
       icon: SourceCodeIcon,
@@ -225,7 +233,7 @@ export function createCommandItems(
     },
     {
       id: "git.source",
-      title: "Toggle source control",
+      title: t("commandPalette.cmd.toggleSourceControl"),
       group: "Git",
       keywords: ["git", "source control", "changes", "staging", "diff"],
       icon: SourceCodeIcon,
@@ -234,7 +242,7 @@ export function createCommandItems(
     },
     {
       id: "search.content",
-      title: "Find content in files",
+      title: t("commandPalette.cmd.findContentInFiles"),
       group: "Search",
       keywords: ["grep", "ripgrep", "text", "contents", "search in files"],
       icon: FileSearchIcon,
@@ -243,7 +251,7 @@ export function createCommandItems(
     },
     {
       id: "history.open",
-      title: "Search command history",
+      title: t("commandPalette.cmd.searchCommandHistory"),
       group: "Search",
       keywords: ["history", "shell", "rerun", "previous commands"],
       icon: TerminalIcon,
@@ -252,27 +260,31 @@ export function createCommandItems(
     },
     {
       id: "search.focus",
-      title: "Find in current tab",
+      title: t("commandPalette.cmd.findInCurrentTab"),
       group: "Search",
       keywords: ["find", "terminal", "editor", "current"],
       icon: Search01Icon,
       shortcutId: "search.focus",
-      disabledReason: ctx.searchTarget ? undefined : "No searchable view",
+      disabledReason: ctx.searchTarget
+        ? undefined
+        : t("commandPalette.disabled.noSearchableView"),
       run: ctx.focusSearch,
     },
     {
       id: "explorer.search",
-      title: "Search files by name",
+      title: t("commandPalette.cmd.searchFilesByName"),
       group: "Search",
       keywords: ["explorer", "workspace", "file", "open"],
       icon: Search01Icon,
       shortcutId: "explorer.search",
-      disabledReason: ctx.explorerRoot ? undefined : "No workspace root",
+      disabledReason: ctx.explorerRoot
+        ? undefined
+        : t("commandPalette.disabled.noWorkspaceRoot"),
       run: ctx.focusExplorerSearch,
     },
     {
       id: "sidebar.toggle",
-      title: "Toggle file explorer",
+      title: t("commandPalette.cmd.toggleFileExplorer"),
       group: "View",
       keywords: ["sidebar", "files", "explorer"],
       icon: SidebarLeftIcon,
@@ -281,7 +293,7 @@ export function createCommandItems(
     },
     {
       id: "ai.toggle",
-      title: "Toggle AI agent",
+      title: t("commandPalette.cmd.toggleAiAgent"),
       group: "AI",
       keywords: ["assistant", "chat", "agent"],
       icon: SparklesIcon,
@@ -290,7 +302,7 @@ export function createCommandItems(
     },
     {
       id: "ai.askSelection",
-      title: "Ask AI about selection",
+      title: t("commandPalette.cmd.askAiAboutSelection"),
       group: "AI",
       keywords: ["selection", "explain", "assistant", "chat"],
       icon: SparklesIcon,

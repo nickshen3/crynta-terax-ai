@@ -53,7 +53,9 @@ function baseContext(
 }
 
 function reasonById(over: Partial<CommandPaletteActionContext>, id: string) {
-  const item = createCommandItems(baseContext(over)).find((i) => i.id === id);
+  const item = createCommandItems(baseContext(over), (k) => k).find(
+    (i) => i.id === id,
+  );
   if (!item) throw new Error(`no command item ${id}`);
   return item.disabledReason;
 }

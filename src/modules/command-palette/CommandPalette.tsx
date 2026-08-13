@@ -280,7 +280,10 @@ export function CommandPalette({
                   const rows = rankedCommands.filter((a) => a.group === group);
                   if (rows.length === 0) return null;
                   return (
-                    <CommandGroup key={group} heading={group}>
+                    <CommandGroup
+                      key={group}
+                      heading={t(`commandPalette.group.${group.toLowerCase()}`)}
+                    >
                       {rows.map((item) => (
                         <ActionItem
                           key={item.id}
