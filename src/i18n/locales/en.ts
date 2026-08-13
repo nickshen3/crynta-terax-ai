@@ -838,4 +838,8 @@ export const en: Locale = {
   "commandPalette.disabled.currentSpace": "Current space",
   "commandPalette.disabled.noWorkspaceRoot": "No workspace root",
   "commandPalette.disabled.noSearchableView": "No searchable view",
+
+  // ── Sidebar ────────────────────────────────────────────
+  "sidebar.files": "Files",
+  "sidebar.sourceControl": "Source Control",
 };

@@ -802,4 +802,8 @@ export const zh: Locale = {
   "commandPalette.disabled.currentSpace": "当前空间",
   "commandPalette.disabled.noWorkspaceRoot": "无工作区根目录",
   "commandPalette.disabled.noSearchableView": "无可搜索的视图",
+
+  // ── 侧边栏 ─────────────────────────────────────────────
+  "sidebar.files": "文件",
+  "sidebar.sourceControl": "源代码管理",
 };
