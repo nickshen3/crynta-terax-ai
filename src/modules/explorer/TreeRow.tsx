@@ -159,7 +159,9 @@ export function PendingRow({
       />
       <InlineInput
         initial=""
-        placeholder={kind === "dir" ? t("explorer.newFolder") : t("explorer.newFile")}
+        placeholder={
+          kind === "dir" ? t("explorer.newFolder") : t("explorer.newFile")
+        }
         onCommit={onCommit}
         onCancel={onCancel}
       />

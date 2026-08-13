@@ -806,4 +806,5 @@ export const zh: Locale = {
   // ── 侧边栏 ─────────────────────────────────────────────
   "sidebar.files": "文件",
   "sidebar.sourceControl": "源代码管理",
+  "explorer.up": "上一级",
 };

@@ -129,11 +129,16 @@ export const en: Locale = {
   "settings.general.agents.ntfDenied": "Blocked",
   "settings.general.agents.ntfFailed": "Failed",
   "settings.general.agents.ntfTest": "Test in 2s",
-  "settings.general.agents.ntfWaitingDesc": "Switch to another app to verify native delivery",
-  "settings.general.agents.ntfRequestedDesc": "The native notification was requested",
-  "settings.general.agents.ntfDeniedDesc": "Notifications are disabled by the system",
-  "settings.general.agents.ntfFailedDesc": "Terax could not request a native notification",
-  "settings.general.agents.ntfTestDesc": "Send a native test notification after two seconds",
+  "settings.general.agents.ntfWaitingDesc":
+    "Switch to another app to verify native delivery",
+  "settings.general.agents.ntfRequestedDesc":
+    "The native notification was requested",
+  "settings.general.agents.ntfDeniedDesc":
+    "Notifications are disabled by the system",
+  "settings.general.agents.ntfFailedDesc":
+    "Terax could not request a native notification",
+  "settings.general.agents.ntfTestDesc":
+    "Send a native test notification after two seconds",
   // ── Settings tab labels ───────────────────────────────
   "settings.tabs.general": "General",
   "settings.tabs.editor": "Editor",
@@ -842,4 +847,5 @@ export const en: Locale = {
   // ── Sidebar ────────────────────────────────────────────
   "sidebar.files": "Files",
   "sidebar.sourceControl": "Source Control",
+  "explorer.up": "Up",
 };

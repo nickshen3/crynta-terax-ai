@@ -7,12 +7,14 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { t, useT } from "@/i18n";
+import { IS_WINDOWS } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 import type { GitStatusSnapshot } from "@/modules/ai/lib/native";
 import { usePreferencesStore } from "@/modules/settings/preferences";
 import { useGlobalShortcuts } from "@/modules/shortcuts";
 import type { TerminalPathDropTarget } from "@/modules/terminal";
 import {
+  ArrowUp01Icon,
   FileAddIcon,
   Folder01Icon,
   FolderAddIcon,
@@ -41,9 +43,10 @@ import {
 import type { GitStatusCode } from "./lib/gitStatusUtils";
 import { fileIconUrl, folderIconUrl } from "./lib/iconResolver";
 import { COMPACT_CONTENT, COMPACT_ITEM } from "./lib/menuItemClass";
+import { useDriveList } from "./lib/useDriveList";
 import { useExplorerDnd } from "./lib/useExplorerDnd";
 import { useExplorerFileDrop } from "./lib/useExplorerFileDrop";
-import { useFileTree } from "./lib/useFileTree";
+import { dirname, useFileTree } from "./lib/useFileTree";
 import { useGitStatus } from "./lib/useGitStatus";
 import { EntryRow, PendingRow, type RowActions, StatusRow } from "./TreeRow";
 
@@ -209,10 +212,13 @@ export const FileExplorer = memo(
     ref,
   ) {
     const { t } = useT();
-    const tree = useFileTree(rootPath, { onPathRenamed, onPathDeleted });
+    const [driveRoot, setDriveRoot] = useState<string | null>(null);
+    const effectiveRoot = driveRoot ?? rootPath;
+    const { drives } = useDriveList(IS_WINDOWS);
+    const tree = useFileTree(effectiveRoot, { onPathRenamed, onPathDeleted });
     const gitDecorations = usePreferencesStore((s) => s.explorerGitDecorations);
     const { lookup: lookupGitStatus } = useGitStatus(
-      rootPath,
+      effectiveRoot,
       gitDecorations ? gitStatus : null,
       gitDecorations,
     );
@@ -224,17 +230,17 @@ export const FileExplorer = memo(
     const scrollRef = useRef<HTMLDivElement>(null);
 
     const { rows, entryIndexByPath } = useMemo(() => {
-      if (!rootPath)
+      if (!effectiveRoot)
         return {
           rows: [] as Row[],
           entryIndexByPath: new Map<string, number>(),
         };
-      return buildRows(rootPath, tree, lookupGitStatus);
+      return buildRows(effectiveRoot, tree, lookupGitStatus);
       // `tree` is intentionally omitted: its identity changes every render, but
       // the listed fields are the only inputs buildRows actually reads.
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [
-      rootPath,
+      effectiveRoot,
       tree.nodes,
       tree.expanded,
       tree.renaming,
@@ -280,27 +286,27 @@ export const FileExplorer = memo(
       [entryIndexByPath, rows],
     );
     const dnd = useExplorerDnd({
-      rootPath: rootPath ?? "",
+      rootPath: effectiveRoot ?? "",
       isDir: isDirAt,
       onMove: tree.movePath,
       pathDropTarget,
     });
 
     const fileDrop = useExplorerFileDrop({
-      rootPath,
+      rootPath: effectiveRoot,
       isDir: isDirAt,
       onCopied: tree.refresh,
     });
 
     const dropTargetDir = dnd.dropTargetDir ?? fileDrop.externalTargetDir;
     const rootIsDropTarget =
-      dropTargetDir != null && dropTargetDir === rootPath;
+      dropTargetDir != null && dropTargetDir === effectiveRoot;
     useEffect(() => {
-      if (!dropTargetDir || dropTargetDir === rootPath) return;
+      if (!dropTargetDir || dropTargetDir === effectiveRoot) return;
       if (tree.expanded.has(dropTargetDir)) return;
       const id = window.setTimeout(() => tree.expand(dropTargetDir), 700);
       return () => window.clearTimeout(id);
-    }, [dropTargetDir, rootPath, tree.expanded, tree.expand]);
+    }, [dropTargetDir, effectiveRoot, tree.expanded, tree.expand]);
 
     useEffect(() => {
       if (selectedPath && !entryIndexByPath.has(selectedPath)) {
@@ -375,7 +381,7 @@ export const FileExplorer = memo(
       },
     });
 
-    if (!rootPath) {
+    if (!effectiveRoot) {
       return (
         <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
           <HugeiconsIcon
@@ -391,9 +397,11 @@ export const FileExplorer = memo(
       );
     }
 
-    const root = tree.nodes[rootPath];
+    const root = tree.nodes[effectiveRoot];
     const pendingAtRoot =
-      tree.pendingCreate?.parentPath === rootPath ? tree.pendingCreate : null;
+      tree.pendingCreate?.parentPath === effectiveRoot
+        ? tree.pendingCreate
+        : null;
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (tree.renaming || tree.pendingCreate || isSearchOpen) return;
@@ -449,7 +457,7 @@ export const FileExplorer = memo(
             tree.toggle(row.path);
           } else {
             const parent = row.path.slice(0, row.path.lastIndexOf("/"));
-            if (parent && parent !== rootPath) setSelectedPath(parent);
+            if (parent && parent !== effectiveRoot) setSelectedPath(parent);
           }
           break;
         }
@@ -521,16 +529,16 @@ export const FileExplorer = memo(
         <div className="flex h-8 shrink-0 items-center gap-1 border-b border-border/60 px-2">
           <span
             className="flex flex-1 items-center truncate text-xs font-medium text-foreground/80"
-            title={rootPath}
+            title={effectiveRoot}
           >
             <img
-              src={folderIconUrl(basename(rootPath), false)}
+              src={folderIconUrl(basename(effectiveRoot), false)}
               alt=""
               height={15}
               width={15}
               className="mx-1.5"
             />
-            {basename(rootPath)}
+            {basename(effectiveRoot)}
           </span>
 
           <Button
@@ -548,7 +556,7 @@ export const FileExplorer = memo(
             variant="ghost"
             size="icon"
             className="size-6 text-muted-foreground hover:text-foreground"
-            onClick={() => tree.beginCreate(rootPath, "file")}
+            onClick={() => tree.beginCreate(effectiveRoot, "file")}
             title={t("explorer.newFile")}
           >
             <HugeiconsIcon icon={FileAddIcon} size={13} strokeWidth={2} />
@@ -557,7 +565,7 @@ export const FileExplorer = memo(
             variant="ghost"
             size="icon"
             className="size-6 text-muted-foreground hover:text-foreground"
-            onClick={() => tree.beginCreate(rootPath, "dir")}
+            onClick={() => tree.beginCreate(effectiveRoot, "dir")}
             title={t("explorer.newFolder")}
           >
             <HugeiconsIcon icon={FolderAddIcon} size={13} strokeWidth={2} />
@@ -566,16 +574,58 @@ export const FileExplorer = memo(
             variant="ghost"
             size="icon"
             className="size-6 text-muted-foreground hover:text-foreground"
-            onClick={() => tree.refresh(rootPath)}
+            onClick={() => tree.refresh(effectiveRoot)}
             title={t("explorer.refresh")}
           >
             <HugeiconsIcon icon={Refresh01Icon} size={12} strokeWidth={2} />
           </Button>
         </div>
 
+        {IS_WINDOWS && drives.length > 0 && !isSearchOpen ? (
+          <div className="flex h-7 shrink-0 items-center gap-0.5 border-b border-border/60 px-1.5">
+            {drives.map((d) => (
+              <button
+                key={d.letter}
+                type="button"
+                onClick={() => setDriveRoot(d.path)}
+                className={cn(
+                  "rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums transition-colors",
+                  effectiveRoot?.toUpperCase().startsWith(d.letter)
+                    ? "bg-foreground/[0.08] text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+                )}
+              >
+                {d.letter}:
+              </button>
+            ))}
+            <div className="ml-auto flex items-center gap-0.5">
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={
+                  !driveRoot ||
+                  driveRoot === effectiveRoot?.replace(/\/+.*/, "/")
+                }
+                className="size-5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                onClick={() => {
+                  if (!effectiveRoot) return;
+                  const parent = dirname(effectiveRoot);
+                  // Don't go above drive root
+                  if (parent !== effectiveRoot && parent.length >= 3) {
+                    setDriveRoot(parent);
+                  }
+                }}
+                title={t("explorer.up")}
+              >
+                <HugeiconsIcon icon={ArrowUp01Icon} size={12} strokeWidth={2} />
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
         <ExplorerSearch
           ref={searchRef}
-          rootPath={rootPath}
+          rootPath={effectiveRoot}
           onOpenFile={onOpenFile}
           open={isSearchOpen}
           onRequestClose={() => setIsSearchOpen(false)}
@@ -743,7 +793,7 @@ export const FileExplorer = memo(
                       tree.beginCreate(
                         menuTarget.isDir
                           ? menuTarget.path
-                          : parentOf(menuTarget.path, rootPath),
+                          : parentOf(menuTarget.path, effectiveRoot),
                         "file",
                       )
                     }
@@ -756,7 +806,7 @@ export const FileExplorer = memo(
                       tree.beginCreate(
                         menuTarget.isDir
                           ? menuTarget.path
-                          : parentOf(menuTarget.path, rootPath),
+                          : parentOf(menuTarget.path, effectiveRoot),
                         "dir",
                       )
                     }
@@ -774,7 +824,7 @@ export const FileExplorer = memo(
                     className={COMPACT_ITEM}
                     onSelect={() =>
                       void copyToClipboard(
-                        relativePath(rootPath, menuTarget.path),
+                        relativePath(effectiveRoot, menuTarget.path),
                       )
                     }
                   >
@@ -812,7 +862,7 @@ export const FileExplorer = memo(
                   {onRevealInTerminal && (
                     <ContextMenuItem
                       className={COMPACT_ITEM}
-                      onSelect={() => onRevealInTerminal(rootPath)}
+                      onSelect={() => onRevealInTerminal(effectiveRoot)}
                     >
                       {t("explorer.openInTerminal")}
                     </ContextMenuItem>
@@ -820,7 +870,7 @@ export const FileExplorer = memo(
                   {onOpenInSourceControl && (
                     <ContextMenuItem
                       className={COMPACT_ITEM}
-                      onSelect={() => onOpenInSourceControl(rootPath)}
+                      onSelect={() => onOpenInSourceControl(effectiveRoot)}
                     >
                       {t("explorer.openInSourceControl")}
                     </ContextMenuItem>
@@ -828,40 +878,40 @@ export const FileExplorer = memo(
                   {onOpenGitHistory && (
                     <ContextMenuItem
                       className={COMPACT_ITEM}
-                      onSelect={() => onOpenGitHistory(rootPath)}
+                      onSelect={() => onOpenGitHistory(effectiveRoot)}
                     >
                       {t("explorer.openGitHistory")}
                     </ContextMenuItem>
                   )}
                   <ContextMenuItem
                     className={COMPACT_ITEM}
-                    onSelect={() => void revealInFinder(rootPath)}
+                    onSelect={() => void revealInFinder(effectiveRoot)}
                   >
                     {t("explorer.revealInFinder")}
                   </ContextMenuItem>
                   <ContextMenuSeparator />
                   <ContextMenuItem
                     className={COMPACT_ITEM}
-                    onSelect={() => tree.beginCreate(rootPath, "file")}
+                    onSelect={() => tree.beginCreate(effectiveRoot, "file")}
                   >
                     {t("explorer.newFile")}
                   </ContextMenuItem>
                   <ContextMenuItem
                     className={COMPACT_ITEM}
-                    onSelect={() => tree.beginCreate(rootPath, "dir")}
+                    onSelect={() => tree.beginCreate(effectiveRoot, "dir")}
                   >
                     {t("explorer.newFolder")}
                   </ContextMenuItem>
                   <ContextMenuSeparator />
                   <ContextMenuItem
                     className={COMPACT_ITEM}
-                    onSelect={() => void copyToClipboard(rootPath)}
+                    onSelect={() => void copyToClipboard(effectiveRoot)}
                   >
                     {t("explorer.copyPath")}
                   </ContextMenuItem>
                   <ContextMenuItem
                     className={COMPACT_ITEM}
-                    onSelect={() => tree.refresh(rootPath)}
+                    onSelect={() => tree.refresh(effectiveRoot)}
                   >
                     {t("explorer.refresh")}
                   </ContextMenuItem>
