@@ -4,6 +4,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "@/modules/ai/store/chatStore";
 import {
@@ -174,6 +175,7 @@ function Meta({ block }: { block: PositionedBlock }) {
 }
 
 function StickyHeader({ block, all, onSearch }: ChromeProps) {
+  const { t } = useT();
   return (
     <div className="bt-sticky">
       <HugeiconsIcon
@@ -182,25 +184,32 @@ function StickyHeader({ block, all, onSearch }: ChromeProps) {
         size={12}
         strokeWidth={1.75}
       />
-      <span className="bt-sticky-cmd">{block.command || "command"}</span>
+      <span className="bt-sticky-cmd">
+        {block.command || t("terminal.commandPlaceholder")}
+      </span>
       <Toolbar block={block} all={all} onSearch={onSearch} />
     </div>
   );
 }
 
 function Toolbar({ block, all, onSearch }: ChromeProps) {
+  const { t } = useT();
   const duration = block.running
     ? null
     : fmtDuration(block.finishedAt - block.startedAt);
   const failed = !block.running && !block.ok && block.exitCode !== null;
   return (
     <div className="bt-tools">
-      {failed && <span className="bt-exit">exit {block.exitCode}</span>}
+      {failed && (
+        <span className="bt-exit">
+          {t("terminal.exitCode", { code: String(block.exitCode) })}
+        </span>
+      )}
       {duration && <span className="bt-dur">{duration}</span>}
       {!block.running && !!block.command && (
         <button
           type="button"
-          title="Run again"
+          title={t("terminal.runAgain")}
           className="bt-btn"
           disabled={!all.promptReady}
           onClick={() => all.onRunAgain(block.command)}
@@ -214,6 +223,7 @@ function Toolbar({ block, all, onSearch }: ChromeProps) {
 }
 
 function BlockMenu({ block, all, onSearch }: ChromeProps) {
+  const { t } = useT();
   const output = () => all.readOutput(block.id) ?? "";
   const attach = () => {
     const out = capAttachOutput(output());
@@ -223,7 +233,11 @@ function BlockMenu({ block, all, onSearch }: ChromeProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" title="Block actions" className="bt-btn">
+        <button
+          type="button"
+          title={t("terminal.blockActions")}
+          className="bt-btn"
+        >
           <HugeiconsIcon
             icon={MoreHorizontalIcon}
             size={14}
@@ -241,40 +255,40 @@ function BlockMenu({ block, all, onSearch }: ChromeProps) {
       >
         <MenuItem
           icon={Refresh01Icon}
-          label="Run again"
+          label={t("terminal.runAgain")}
           disabled={block.running || !all.promptReady || !block.command}
           onClick={() => all.onRunAgain(block.command)}
         />
         <MenuItem
           icon={Copy01Icon}
-          label="Copy command"
+          label={t("terminal.copyCommand")}
           disabled={!block.command}
-          onClick={() => copy(block.command, "Command copied")}
+          onClick={() => copy(block.command, t("terminal.commandCopied"))}
         />
         <MenuItem
           icon={ComputerTerminal02Icon}
-          label="Copy output"
+          label={t("terminal.copyOutput")}
           onClick={() => {
             const o = output();
-            if (o) copy(o, "Output copied");
+            if (o) copy(o, t("terminal.outputCopied"));
           }}
         />
         <MenuItem
           icon={Copy01Icon}
-          label="Copy command and output"
+          label={t("terminal.copyCommandAndOutput")}
           onClick={() => {
             const text = `$ ${block.command}\n${output()}`;
-            copy(text, "Block copied");
+            copy(text, t("terminal.blockCopied"));
           }}
         />
         <MenuItem
           icon={SparklesIcon}
-          label="Attach to AI chat"
+          label={t("terminal.attachToAiChat")}
           onClick={attach}
         />
         <MenuItem
           icon={Search01Icon}
-          label="Find in block"
+          label={t("terminal.findInBlock")}
           onClick={() => onSearch(block.id)}
         />
       </DropdownMenuContent>
@@ -321,6 +335,7 @@ function SearchBar({
   const [matches, setMatches] = useState<BlockMatch[]>([]);
   const [idx, setIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useT();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -345,7 +360,7 @@ function SearchBar({
       <input
         ref={inputRef}
         className="bt-search-input"
-        placeholder="Find in block"
+        placeholder={t("terminal.findInBlock")}
         onChange={(e) => run(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
@@ -361,12 +376,20 @@ function SearchBar({
         {matches.length ? `${idx + 1}/${matches.length}` : "0"}
       </span>
       <SearchBtn
-        title="Previous"
+        title={t("terminal.previous")}
         icon={ArrowUp01Icon}
         onClick={() => nav(-1)}
       />
-      <SearchBtn title="Next" icon={ArrowDown01Icon} onClick={() => nav(1)} />
-      <SearchBtn title="Close" icon={Cancel01Icon} onClick={onClose} />
+      <SearchBtn
+        title={t("terminal.next")}
+        icon={ArrowDown01Icon}
+        onClick={() => nav(1)}
+      />
+      <SearchBtn
+        title={t("common.close")}
+        icon={Cancel01Icon}
+        onClick={onClose}
+      />
     </div>
   );
 }

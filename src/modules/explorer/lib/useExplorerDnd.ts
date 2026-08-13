@@ -54,8 +54,7 @@ export function finishExplorerDrag(
   onMove: (from: string, toDir: string) => void,
 ): void {
   const handledByPathTarget =
-    commit &&
-    (pathDropTarget?.dropPath(source, clientX, clientY) ?? false);
+    commit && (pathDropTarget?.dropPath(source, clientX, clientY) ?? false);
   if (commit && !handledByPathTarget && moveTarget) {
     onMove(source, moveTarget);
   }

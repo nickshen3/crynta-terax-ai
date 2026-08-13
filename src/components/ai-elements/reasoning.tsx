@@ -5,6 +5,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -149,24 +150,35 @@ export type ReasoningTriggerProps = ComponentProps<
   getThinkingMessage?: (isStreaming: boolean, duration?: number) => ReactNode;
 };
 
-const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number) => {
+const defaultGetThinkingMessage = (
+  isStreaming: boolean,
+  duration: number | undefined,
+  t: (key: string, vars?: Record<string, string | number>) => string,
+) => {
   if (isStreaming || duration === 0) {
-    return <Shimmer duration={1}>Thinking</Shimmer>;
+    return <Shimmer duration={1}>{t("aiElements.reasoning.thinking")}</Shimmer>;
   }
   if (duration === undefined) {
-    return <span>Reasoned</span>;
+    return <span>{t("aiElements.reasoning.reasoned")}</span>;
   }
-  return <span>Reasoned for {duration}s</span>;
+  return (
+    <span>{t("aiElements.reasoning.reasonedFor", { duration })}</span>
+  );
 };
 
 export const ReasoningTrigger = memo(
   ({
     className,
     children,
-    getThinkingMessage = defaultGetThinkingMessage,
+    getThinkingMessage,
     ...props
   }: ReasoningTriggerProps) => {
+    const { t } = useT();
     const { isStreaming, isOpen, duration } = useReasoning();
+
+    const message = getThinkingMessage
+      ? getThinkingMessage(isStreaming, duration)
+      : defaultGetThinkingMessage(isStreaming, duration, t);
 
     return (
       <CollapsibleTrigger
@@ -178,7 +190,7 @@ export const ReasoningTrigger = memo(
       >
         {children ?? (
           <>
-            {getThinkingMessage(isStreaming, duration)}
+            {message}
             <HugeiconsIcon
               icon={ArrowDown01Icon}
               size={11}

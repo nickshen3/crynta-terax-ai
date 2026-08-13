@@ -3,6 +3,7 @@ import { fmtShortcut, MOD_KEY } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/modules/theme";
 import { useEffect, useRef } from "react";
+import { useTerminalFont } from "../lib/useTerminalFont";
 import {
   clearLeafBlockSelection,
   getLeafDraft,
@@ -11,7 +12,6 @@ import {
   setLeafInputActivity,
   setLeafInputFocus,
 } from "../lib/useTerminalSession";
-import { useTerminalFont } from "../lib/useTerminalFont";
 import {
   historyCommands,
   historyList,

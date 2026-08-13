@@ -1,9 +1,9 @@
-export { ThemeProvider, useTheme, type Theme } from "./ThemeProvider";
+export { resolveEditorThemeId } from "./resolveEditorTheme";
 export {
   resolveTerminalFont,
   type TerminalFont,
 } from "./resolveTerminalFont";
-export { useThemeFileEditing } from "./useThemeFileEditing";
+export { type Theme, ThemeProvider, useTheme } from "./ThemeProvider";
 export { listBuiltinThemes } from "./themes";
-export { resolveEditorThemeId } from "./resolveEditorTheme";
 export { DEFAULT_THEME_ID } from "./types";
+export { useThemeFileEditing } from "./useThemeFileEditing";
