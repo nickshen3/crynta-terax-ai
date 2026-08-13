@@ -807,4 +807,5 @@ export const zh: Locale = {
   "sidebar.files": "文件",
   "sidebar.sourceControl": "源代码管理",
   "explorer.up": "上一级",
+  "explorer.changeFolder": "切换文件夹...",
 };

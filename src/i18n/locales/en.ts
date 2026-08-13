@@ -848,4 +848,5 @@ export const en: Locale = {
   "sidebar.files": "Files",
   "sidebar.sourceControl": "Source Control",
   "explorer.up": "Up",
+  "explorer.changeFolder": "Change folder...",
 };

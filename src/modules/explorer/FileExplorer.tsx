@@ -7,7 +7,6 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { t, useT } from "@/i18n";
-import { IS_WINDOWS } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 import type { GitStatusSnapshot } from "@/modules/ai/lib/native";
 import { usePreferencesStore } from "@/modules/settings/preferences";
@@ -23,6 +22,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import {
   forwardRef,
   memo,
@@ -43,7 +43,6 @@ import {
 import type { GitStatusCode } from "./lib/gitStatusUtils";
 import { fileIconUrl, folderIconUrl } from "./lib/iconResolver";
 import { COMPACT_CONTENT, COMPACT_ITEM } from "./lib/menuItemClass";
-import { useDriveList } from "./lib/useDriveList";
 import { useExplorerDnd } from "./lib/useExplorerDnd";
 import { useExplorerFileDrop } from "./lib/useExplorerFileDrop";
 import { dirname, useFileTree } from "./lib/useFileTree";
@@ -214,7 +213,6 @@ export const FileExplorer = memo(
     const { t } = useT();
     const [driveRoot, setDriveRoot] = useState<string | null>(null);
     const effectiveRoot = driveRoot ?? rootPath;
-    const { drives } = useDriveList(IS_WINDOWS);
     const tree = useFileTree(effectiveRoot, { onPathRenamed, onPathDeleted });
     const gitDecorations = usePreferencesStore((s) => s.explorerGitDecorations);
     const { lookup: lookupGitStatus } = useGitStatus(
@@ -527,9 +525,19 @@ export const FileExplorer = memo(
         onKeyDown={handleKeyDown}
       >
         <div className="flex h-8 shrink-0 items-center gap-1 border-b border-border/60 px-2">
-          <span
-            className="flex flex-1 items-center truncate text-xs font-medium text-foreground/80"
-            title={effectiveRoot}
+          <button
+            type="button"
+            className="flex min-w-0 flex-1 cursor-pointer items-center truncate text-xs font-medium text-foreground/80 hover:text-foreground"
+            title={t("explorer.changeFolder")}
+            onClick={async () => {
+              const picked = await openDialog({
+                directory: true,
+                defaultPath: effectiveRoot ?? undefined,
+              });
+              if (typeof picked === "string") {
+                setDriveRoot(picked.replace(/\\/g, "/"));
+              }
+            }}
           >
             <img
               src={folderIconUrl(basename(effectiveRoot), false)}
@@ -539,7 +547,7 @@ export const FileExplorer = memo(
               className="mx-1.5"
             />
             {basename(effectiveRoot)}
-          </span>
+          </button>
 
           <Button
             variant="ghost"
@@ -581,45 +589,27 @@ export const FileExplorer = memo(
           </Button>
         </div>
 
-        {IS_WINDOWS && drives.length > 0 && !isSearchOpen ? (
-          <div className="flex h-7 shrink-0 items-center gap-0.5 border-b border-border/60 px-1.5">
-            {drives.map((d) => (
-              <button
-                key={d.letter}
-                type="button"
-                onClick={() => setDriveRoot(d.path)}
-                className={cn(
-                  "rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums transition-colors",
-                  effectiveRoot?.toUpperCase().startsWith(d.letter)
-                    ? "bg-foreground/[0.08] text-foreground"
-                    : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
-                )}
-              >
-                {d.letter}:
-              </button>
-            ))}
-            <div className="ml-auto flex items-center gap-0.5">
-              <Button
-                variant="ghost"
-                size="icon"
-                disabled={
-                  !driveRoot ||
-                  driveRoot === effectiveRoot?.replace(/\/+.*/, "/")
-                }
-                className="size-5 text-muted-foreground hover:text-foreground disabled:opacity-30"
-                onClick={() => {
-                  if (!effectiveRoot) return;
-                  const parent = dirname(effectiveRoot);
-                  // Don't go above drive root
-                  if (parent !== effectiveRoot && parent.length >= 3) {
-                    setDriveRoot(parent);
-                  }
-                }}
-                title={t("explorer.up")}
-              >
-                <HugeiconsIcon icon={ArrowUp01Icon} size={12} strokeWidth={2} />
-              </Button>
-            </div>
+        {driveRoot ? (
+          <div className="flex h-6 shrink-0 items-center border-b border-border/60 px-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={
+                !effectiveRoot || dirname(effectiveRoot) === effectiveRoot
+              }
+              className="size-5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+              onClick={() => {
+                if (!effectiveRoot) return;
+                const parent = dirname(effectiveRoot);
+                if (parent !== effectiveRoot) setDriveRoot(parent);
+              }}
+              title={t("explorer.up")}
+            >
+              <HugeiconsIcon icon={ArrowUp01Icon} size={11} strokeWidth={2} />
+            </Button>
+            <span className="ml-1 truncate text-[10px] text-muted-foreground">
+              {effectiveRoot}
+            </span>
           </div>
         ) : null}
 
